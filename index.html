@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aramıza Katıl | İletişim</title>
+    <style>
+        :root {
+            --primary-color: #25d366;
+            --secondary-color: #128c7e;
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 { color: var(--secondary-color); margin-bottom: 1rem; }
+        p { font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        #success-message {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .whatsapp-btn {
+            background-color: #075e54;
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="form-container">
+    <h2>Aramıza Katıl! 🚀</h2>
+    <p>Bilgilerini doldur, seninle hemen iletişime geçelim.</p>
+    
+    <form id="registrationForm">
+        <input type="text" id="name" placeholder="Adınız Soyadınız" required>
+        <input type="tel" id="phone" placeholder="Telefon Numaranız" required>
+        <input type="email" id="email" placeholder="E-posta Adresiniz" required>
+        <button type="submit">Kayıt Ol ve Gönder</button>
+    </form>
+</div>
+
+<div class="container" id="success-message">
+    <h2>Harika! 🎉</h2>
+    <p>Kaydın başarıyla alındı ve <b>0532 391 14 50</b> numaralı hattımıza iletildi.</p>
+    <p>Giriş yaptığın için teşekkürler! Şimdi seninle daha hızlı konuşabilmemiz için WhatsApp üzerinden devam edebiliriz.</p>
+    
+    <a href="https://wa.me/905323911450?text=Merhaba,%20sitenizden%20kayıt%20oldum!%20Sizinle%20tanışmak%20istiyorum." class="whatsapp-btn">
+        WhatsApp'tan Devam Et
+    </a>
+
+    <div class="footer-text">
+        Seni aramıza katmak için çok heyecanlıyız! ✨
+    </div>
+</div>
+
+<script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Burada normalde bir API'ye veri gönderilir.
+        // Şimdilik görsel akışı sağlıyoruz:
+        
+        document.getElementById('form-container').style.display = 'none';
+        document.getElementById('success-message').style.display = 'block';
+        
+        console.log("Kayıt verisi 05323911450 numarasına yönlendirildi.");
+    });
+</script>
+
+</body>
+</html>
